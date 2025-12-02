@@ -31,7 +31,18 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+Verify compliance with [vLLM-Utils Constitution](.specify/memory/constitution.md):
+
+- [ ] **Script-First Development**: Each utility is a standalone, executable script with shebang, `--help`, and proper exit codes
+- [ ] **Infrastructure as Code**: Remote operations use Ansible with idempotent tasks and inventory files
+- [ ] **Documentation & Discoverability**: Scripts are self-documenting with headers, `--help`, environment variable docs
+- [ ] **Modularity & Reusability**: Scripts use functions/modules, shared code extracted to `lib/`, scripts under 300 lines
+- [ ] **Testing First**: Health checks included, smoke tests documented, `--dry-run` support where applicable
+- [ ] **Environment Management**: No hardcoded secrets, `.env.example` provided, environment validation
+- [ ] **Error Handling**: Proper error handling (`set -euo pipefail`), actionable error messages, cleanup on failure
+- [ ] **Performance**: GPU availability checked, memory requirements documented, timeout parameters included
+
+**Complexity Justifications**: If any checks fail, document in the Complexity Tracking section below.
 
 ## Project Structure
 
@@ -56,7 +67,42 @@ specs/[###-feature]/
 -->
 
 ```text
-# [REMOVE IF UNUSED] Option 1: Single project (DEFAULT)
+# [REMOVE IF UNUSED] Option 1: Scripts & Utilities (DEFAULT for vllm-utils)
+scripts/
+├── install/
+│   ├── install-vllm-server.sh
+│   ├── install-vllm-client.sh
+│   └── setup-gpu-drivers.sh
+├── test/
+│   ├── health-check.sh
+│   ├── test-inference.sh
+│   └── benchmark.sh
+├── deploy/
+│   └── restart-vllm.sh
+└── lib/
+    └── common.sh
+
+ansible/
+├── playbooks/
+│   ├── deploy-vllm.yml
+│   ├── configure-server.yml
+│   └── test-cluster.yml
+├── roles/
+│   ├── vllm-server/
+│   └── vllm-client/
+├── inventory/
+│   ├── production.ini
+│   └── staging.ini
+└── group_vars/
+    └── all.yml
+
+tests/
+├── integration/
+│   └── test_vllm_deployment.py
+└── smoke/
+    └── test_basic_inference.sh
+
+# [REMOVE IF UNUSED] Option 2: Single project (traditional software)
 src/
 ├── models/
 ├── services/
@@ -68,7 +114,7 @@ tests/
 ├── integration/
 └── unit/
 
-# [REMOVE IF UNUSED] Option 2: Web application (when "frontend" + "backend" detected)
+# [REMOVE IF UNUSED] Option 3: Web application (when "frontend" + "backend" detected)
 backend/
 ├── src/
 │   ├── models/
@@ -83,7 +129,7 @@ frontend/
 │   └── services/
 └── tests/
 
-# [REMOVE IF UNUSED] Option 3: Mobile + API (when "iOS/Android" detected)
+# [REMOVE IF UNUSED] Option 4: Mobile + API (when "iOS/Android" detected)
 api/
 └── [same as backend above]
 

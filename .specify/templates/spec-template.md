@@ -85,15 +85,23 @@
 ### Functional Requirements
 
 - **FR-001**: System MUST [specific capability, e.g., "allow users to create accounts"]
-- **FR-002**: System MUST [specific capability, e.g., "validate email addresses"]  
+- **FR-002**: System MUST [specific capability, e.g., "validate email addresses"]
 - **FR-003**: Users MUST be able to [key interaction, e.g., "reset their password"]
 - **FR-004**: System MUST [data requirement, e.g., "persist user preferences"]
 - **FR-005**: System MUST [behavior, e.g., "log all security events"]
 
+*For script/automation utilities (vllm-utils specific examples):*
+
+- **FR-001**: Script MUST provide `--help` flag with usage documentation
+- **FR-002**: Script MUST validate required environment variables before execution
+- **FR-003**: Ansible playbook MUST be idempotent (safe to run multiple times)
+- **FR-004**: Script MUST exit with status code 0 on success, non-zero on failure
+- **FR-005**: Installation script MUST check GPU availability before deploying vLLM
+
 *Example of marking unclear requirements:*
 
 - **FR-006**: System MUST authenticate users via [NEEDS CLARIFICATION: auth method not specified - email/password, SSO, OAuth?]
-- **FR-007**: System MUST retain user data for [NEEDS CLARIFICATION: retention period not specified]
+- **FR-007**: Script MUST support [NEEDS CLARIFICATION: target OS not specified - RHEL, Ubuntu, Rocky Linux?]
 
 ### Key Entities *(include if feature involves data)*
 
